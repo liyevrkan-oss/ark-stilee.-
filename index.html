@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Qadınlar Günü</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to bottom, #000000, #ff69b4);
+  overflow: hidden;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Çəmənlik */
+.grass {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 160px;
+  background: linear-gradient(#228B22, #006400);
+}
+
+/* Təbrik kartı */
+#card {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  text-align: center;
+  opacity: 0;
+  transition: 2s;
+}
+
+#card h1 {
+  color: #d6006e;
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+#card p {
+  color: #444;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Oğlan fiquru */
+#boy {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, -50%) scale(0); /* əvvəlcə gizli və kiçik */
+  opacity: 0;
+  transition: all 2s ease; /* yumşaq animasiya */
+}
+
+#boy img {
+  width: 220px;
+  height: auto;
+}
+
+/* Güllər */
+.flower {
+  position: absolute;
+  font-size: 70px;
+  transform: translateY(50px) scale(0);
+  opacity: 0;
+  animation: growFromSoil 6s ease forwards;
+}
+
+@keyframes growFromSoil {
+  0% { transform: translateY(50px) scale(0); opacity: 0; }
+  40% { transform: translateY(0) scale(0.5); opacity: 1; }
+  70% { transform: translateY(0) scale(1.2); }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Kəpənəklər */
+.butterfly {
+  position: absolute;
+  font-size: 30px;
+}
+
+@keyframes flutterX {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(30px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes flutterY {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(30px); }
+  100% { transform: translateY(0); }
+}
+
+/* Ürəklər */
+.heart {
+  position: absolute;
+  font-size: 26px;
+  color: #ff3366;
+  opacity: 0.6;
+  animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.3); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 0.4; }
+}
+</style>
+</head>
+<body>
+
+<div id="card">
+  <h1>Qadınlar günün mübarək</h1>
+  <p>dünyanın ən gözəl <span style="color:#d6006e; text-transform:uppercase;">ANASI❤️🫶</span></p>
+</div>
+
+<div id="boy">
+  <img src="boy-sticker.png" alt="Stiker oğlan gül buketi ilə">
+</div>
+
+<div class="grass"></div>
+
+<script>
+/* Güllər */
+let flowers = ["🌸","🌹","🌺","🌷","🌼"];
+for(let i=0;i<100;i++){
+  let f=document.createElement("div");
+  f.className="flower";
+  f.innerHTML=flowers[Math.floor(Math.random()*flowers.length)];
+  f.style.left=Math.random()*100+"%";
+  f.style.bottom=(Math.random()*200)+"px";
+  f.style.zIndex=Math.random()>0.5 ? 1 : 999;
+  f.style.animationDelay=(Math.random()*5)+"s"; 
+  document.body.appendChild(f);
+}
+
+/* Kəpənəklər */
+let butterflies = ["🦋","🦋"];
+for(let i=0;i<12;i++){
+  let b=document.createElement("div");
+  b.className="butterfly";
+  b.innerHTML=butterflies[Math.floor(Math.random()*butterflies.length)];
+  b.style.top=Math.random()*50+"%";
+  b.style.left=Math.random()*100+"%";
+  if(Math.random()>0.5){
+    b.style.animation="flutterX 8s ease-in-out infinite";
+  } else {
+    b.style.animation="flutterY 8s ease-in-out infinite";
+  }
+  b.style.animationDelay=(Math.random()*4)+"s";
+  document.body.appendChild(b);
+}
+
+/* Ürəklər */
+for(let i=0;i<30;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.top=Math.random()*100+"%";
+  h.style.left=Math.random()*100+"%";
+  h.style.animationDelay=(Math.random()*5)+"s";
+  document.body.appendChild(h);
+}
+
+/* Təbrik kartı görünür */
+setTimeout(()=>{
+  document.getElementById("card").style.opacity = 1;
+},3000);
+
+/* Oğlan fiquru animasiya ilə görünür */
+setTimeout(()=>{
+  let boy = document.getElementById("boy");
+  boy.style.opacity = 1;
+  boy.style.transform = "translate(-50%, -50%) scale(1)";
+},6000);
+</script>
+
+</body>
+</html>
